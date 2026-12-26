@@ -4,7 +4,7 @@ members = ["crates/core", "crates/web", "crates/ui", "crates/page", "crates/app"
 default-members = ["crates/core", "xtask"]
 
 [workspace.package]
-version = "2.0.0"
+version = "2.0.1"
 edition = "2021"
 
 [workspace.dependencies]

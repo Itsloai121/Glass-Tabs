@@ -481,6 +481,9 @@ def main():
         base = f"http://localhost:{server.server_port}"
         for half in [bubbles, keys]:
             if HALF in ("", half.__name__):
+                for t in tool("/json/list"):  # the other half's pages, or there would be two of each
+                    if t["url"].startswith(base):
+                        urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json/close/{t['id']}").read()
                 half(base, *(open_page(base + p) for p in PATHS))
     finally:
         with open(OUT, "w", encoding="utf-8") as f:

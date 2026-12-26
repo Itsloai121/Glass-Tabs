@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Glass Tabs",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A floating ••• button that opens your tabs as glassy floating bubbles, with a search bar for your tabs and the web.",
   "minimum_chrome_version": "130",
   "permissions": [

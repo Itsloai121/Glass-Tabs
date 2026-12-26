@@ -6,7 +6,7 @@
 
 **A Brave extension that shows your tabs as floating glass bubbles, with a search bar for your tabs and the web. Its brain is written in Rust.**
 
-![Rust](https://img.shields.io/badge/Rust-WebAssembly-A855F7?style=for-the-badge) ![Platform](https://img.shields.io/badge/platform-Brave-A855F7?style=for-the-badge) ![Version](https://img.shields.io/badge/version-2.0.0-A855F7?style=for-the-badge) ![License](https://img.shields.io/badge/license-MIT-A855F7?style=for-the-badge)
+![Rust](https://img.shields.io/badge/Rust-WebAssembly-A855F7?style=for-the-badge) ![Platform](https://img.shields.io/badge/platform-Brave-A855F7?style=for-the-badge) ![Version](https://img.shields.io/badge/version-2.0.1-A855F7?style=for-the-badge) ![License](https://img.shields.io/badge/license-MIT-A855F7?style=for-the-badge)
 
 | 182 KB | 75 of 75 | 13 | 0 |
 |:---:|:---:|:---:|:---:|
@@ -76,7 +76,7 @@ Version 1 was written in JavaScript. Version 2 does the same things with its log
 
 ### Install
 
-**1.** Download `glass-tabs-2.0.0.zip` from the [Releases page](https://github.com/Itsloai121/Glass-Tabs/releases) and unzip it. Keep the `glass-tabs` folder somewhere it can stay: Brave reads it from there.
+**1.** Download `glass-tabs-2.0.1.zip` from the [Releases page](https://github.com/Itsloai121/Glass-Tabs/releases) and unzip it. Keep the `glass-tabs` folder somewhere it can stay: Brave reads it from there.
 
 **2.** Open this address in Brave:
 
@@ -110,7 +110,7 @@ You should see the Glass Tabs card in the list, and a small ••• button at 
 - ✅ Compare the download's checksum with the one on the Releases page:
 
 ```powershell
-Get-FileHash .\glass-tabs-2.0.0.zip -Algorithm SHA256
+Get-FileHash .\glass-tabs-2.0.1.zip -Algorithm SHA256
 ```
 
 - ✅ To limit it, open its **Details** in `brave://extensions` and change **Site access**.
@@ -293,7 +293,7 @@ To remove everything, click **Remove** in `brave://extensions` and delete the fo
 
 | | |
 |---|---|
-| **Version** | 2.0.0 |
+| **Version** | 2.0.1 |
 | **Status** | Working |
 | **Language** | Rust, with a little JavaScript, HTML and CSS |
 | **Tested on** | Brave on Windows 11 |
@@ -307,6 +307,7 @@ To remove everything, click **Remove** in `brave://extensions` and delete the fo
 
 | Version | What changed |
 |---|---|
+| **2.0.1** | The download no longer contains folder names from the computer it was built on. Nothing else changed |
 | **2.0.0** | Rewritten in Rust. Same features and look. Middle click works on long pages, websites can't reach the site icons, and background tabs load almost nothing until you look at them |
 | **1.6.1** | The last JavaScript version |
 

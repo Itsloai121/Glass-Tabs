@@ -12,8 +12,14 @@ const WASM: &str = "wasm32-unknown-unknown";
 
 fn main() -> Result {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().ok_or("no project folder")?;
+    // Rust writes the folders it built from into the code; shorten them, or everyone who
+    // downloads it can read the name of this computer's user
+    let home = std::env::home_dir().ok_or("no home folder")?;
+    let short = |folder: &Path, name: &str| format!("'--remap-path-prefix={}={name}'", folder.display());
     let built = Command::new(env!("CARGO"))
         .current_dir(root)
+        .arg("--config")
+        .arg(format!("target.{WASM}.rustflags=[{},{}]", short(&home, "home"), short(root, "glass-tabs")))
         .args(["build", "--release", "--target", WASM, "-p", "glass-tabs-page", "-p", "glass-tabs-app"])
         .status()?;
     if !built.success() {
@@ -39,6 +45,7 @@ fn main() -> Result {
             .remove_producers_section(true)
             .out_name(part)
             .generate(&out)?;
+        no_trace(&out.join(format!("{part}_bg.wasm")), &home)?;
     }
 
     let zip_path = root.join(format!("dist/glass-tabs-{}.zip", env!("CARGO_PKG_VERSION")));
@@ -67,4 +74,13 @@ fn files_in(folder: &Path) -> Result<Vec<PathBuf>> {
         }
     }
     Ok(files)
+}
+
+/// Stops when a finished file still names the home folder.
+fn no_trace(file: &Path, home: &Path) -> Result {
+    let (bytes, home) = (fs::read(file)?, home.display().to_string());
+    if bytes.windows(home.len()).any(|part| part.eq_ignore_ascii_case(home.as_bytes())) {
+        return Err(format!("{} still has {home} inside", file.display()).into());
+    }
+    Ok(())
 }
