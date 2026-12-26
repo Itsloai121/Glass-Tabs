@@ -1,0 +1,11 @@
+[package]
+name = "glass-tabs-ui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+glass-tabs-core = { path = "../core" }
+glass-tabs-web = { path = "../web" }
+wasm-bindgen.workspace = true
+js-sys.workspace = true
+web-sys.workspace = true

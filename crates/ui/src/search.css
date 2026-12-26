@@ -1,0 +1,107 @@
+/* The search bar, and how bubbles look while searching. */
+.sb {
+  --sb-w: 300px;
+  position: relative; flex: none; width: 38px; height: 38px; border-radius: 999px;
+  overflow: clip; isolation: isolate; cursor: pointer; box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .13); color: rgba(255, 255, 255, .9);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .02)),
+    rgba(34, 22, 60, .88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 6px 16px -8px rgba(0, 0, 0, .75);
+  -webkit-font-smoothing: antialiased;
+  transition: width .62s cubic-bezier(.3, 1.22, .5, 1), scale .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s, border-color .35s;
+}
+.sb:not(.open):hover { scale: 1.07; border-color: rgba(216, 180, 254, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 8px 22px -8px rgba(168, 85, 247, .6); }
+.sb:not(.open):active { scale: .94; }
+.sb.open { width: var(--sb-w); cursor: text; border-color: rgba(216, 180, 254, .4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 0 0 3px rgba(168, 85, 247, .14), 0 10px 26px -10px rgba(168, 85, 247, .85); }
+.sb.open:focus-within { border-color: rgba(233, 213, 255, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 0 4px rgba(168, 85, 247, .2), 0 0 26px -6px rgba(192, 132, 252, .9); }
+/* a sheet of light sweeps across the bar as it opens */
+.sb::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .26) 50%, transparent 70%);
+  opacity: 0; }
+.sb.open::after { animation: sb-sweep .95s cubic-bezier(.4, 0, .2, 1) .12s; }
+@keyframes sb-sweep { from { translate: -110% 0; opacity: 1; } to { translate: 110% 0; opacity: 1; } }
+.sb.instant, .sb.instant * { transition: none !important; }
+.sb.shake { animation: sb-shake .42s ease; }
+@keyframes sb-shake { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
+
+.sb-ico { position: absolute; left: 0; top: 0; z-index: 2; width: 36px; height: 36px; padding: 0; margin: 0;
+  border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; outline: none;
+  display: grid; place-items: center; }
+.sb-ico svg { width: 17px; height: 17px; transition: rotate .5s cubic-bezier(.34, 1.56, .64, 1), scale .5s cubic-bezier(.34, 1.56, .64, 1), color .3s; }
+.sb:not(.open):hover .sb-ico svg { rotate: -14deg; scale: 1.12; }
+.sb.open .sb-ico svg { color: #e9d5ff; scale: .92; animation: sb-wiggle .65s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes sb-wiggle { 30% { rotate: -24deg; scale: 1.18; } 65% { rotate: 9deg; } }
+
+.sb-field { position: absolute; left: 36px; top: 0; bottom: 0; width: calc(var(--sb-w) - 74px); opacity: 0; transition: opacity .2s; }
+.sb.open .sb-field { opacity: 1; transition: opacity .3s .08s; }
+.sb-in, .sb-ph, .sb-echo {
+  position: absolute; inset: 0; margin: 0; padding: 0; box-sizing: border-box;
+  font: 700 14px/36px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: .015em; font-kerning: none; font-variant-ligatures: none;
+  white-space: pre; text-align: left; direction: ltr; text-transform: none;
+}
+.sb-in { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; color: transparent;
+  caret-color: #e9d5ff; -webkit-appearance: none; appearance: none; cursor: text; }
+.sb-in::selection { background: rgba(168, 85, 247, .5); color: transparent; }
+.sb-ph, .sb-echo { pointer-events: none; overflow: clip; }
+.sb-track { display: inline-block; color: #fff; will-change: transform; }
+.sb-track > span, .sb-ph > span { display: inline-block; }
+
+/* every letter you type pops in glowing, then settles to white */
+.sb-track > span.new { animation: sb-type .46s cubic-bezier(.34, 1.56, .64, 1) calc(var(--k, 0) * 16ms) backwards; }
+@keyframes sb-type {
+  0% { opacity: 0; translate: 0 10px; scale: .3; color: #c084fc; text-shadow: 0 0 14px #c084fc; }
+  55% { opacity: 1; color: #f0abfc; text-shadow: 0 0 10px rgba(232, 121, 249, .8); }
+}
+
+/* the hint types itself in, a wave of light runs through it, then it swaps for the next one */
+.sb-ph { color: rgba(233, 213, 255, .5); }
+.sb:not(.open) .sb-ph, .sb.has .sb-ph { display: none; }
+.sb-ph > span { animation: sb-in .55s cubic-bezier(.34, 1.56, .64, 1) calc(var(--k) * 24ms) backwards,
+                           sb-glow 2.8s ease-in-out calc(var(--k) * 60ms + .7s) infinite; }
+.sb-ph.out > span { animation: sb-out .26s ease-in calc(var(--k) * 9ms) forwards; }
+@keyframes sb-in { from { opacity: 0; translate: 0 9px; scale: .55; } }
+@keyframes sb-out { to { opacity: 0; translate: 0 -8px; scale: .8; } }
+@keyframes sb-glow { 0%, 60%, 100% { color: rgba(233, 213, 255, .5); }
+  30% { color: #f7efff; text-shadow: 0 0 10px rgba(192, 132, 252, .9); } }
+
+.sb-x { position: absolute; right: 4px; top: 50%; z-index: 2; width: 28px; height: 28px; margin: -14px 0 0; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; outline: none;
+  display: grid; place-items: center; opacity: 0; scale: .4; pointer-events: none;
+  transition: opacity .2s, scale .3s cubic-bezier(.34, 1.56, .64, 1), background .2s; }
+.sb-x svg { width: 11px; height: 11px; }
+.sb.open .sb-x { opacity: .75; scale: 1; pointer-events: auto; transition-delay: .2s, .2s, 0s; }
+.sb-x:hover, .sb-x:focus-visible { opacity: 1; background: rgba(255, 255, 255, .2); }
+
+/* results */
+.bubble.miss { display: none !important; }
+.bubble.sel { border-color: rgba(233, 213, 255, .7);
+  box-shadow: 0 0 0 2px rgba(233, 213, 255, .75), 0 0 22px -4px rgba(192, 132, 252, .95), inset 0 1px 0 rgba(255, 255, 255, .26); }
+mark.sb-hit { background: none; color: #f5d0fe; font-weight: 800; text-shadow: 0 0 10px rgba(232, 121, 249, .55); }
+.active mark.sb-hit { color: #fff; text-shadow: 0 0 8px rgba(255, 255, 255, .7); }
+.sb-empty { flex: 0 0 100%; margin: 0; padding: 12px 6px 6px; text-align: center; box-sizing: border-box;
+  font: 600 12.5px/1.4 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: rgba(255, 255, 255, .55);
+  animation: sb-in .5s cubic-bezier(.34, 1.56, .64, 1); overflow-wrap: anywhere; }
+.sb-empty[hidden] { display: none; }
+.sb-empty b { color: #f5d0fe; font-weight: 800; }
+
+/* the web result: open a site, or search the web, in a new tab */
+.bubble.web { max-width: min(330px, 100%); border-color: rgba(216, 180, 254, .32);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 60%),
+    linear-gradient(120deg, rgba(109, 40, 217, .62), rgba(46, 16, 101, .62)); }
+.bubble.web.web { padding-right: 6px; }
+.bubble.web .wico { width: 18px; height: 18px; flex: none; display: grid; place-items: center; color: #e9d5ff; }
+.bubble.web .wico svg { width: 16px; height: 16px; }
+.bubble.web .title b { font-weight: 800; color: #f5d0fe; }
+.bubble.web .go { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, .12); opacity: .75; transition: translate .35s cubic-bezier(.34, 1.56, .64, 1), opacity .2s, background .2s; }
+.bubble.web .go svg { width: 11px; height: 11px; }
+.bubble.web:hover .go, .bubble.web.sel .go { opacity: 1; translate: 2px -2px; background: rgba(255, 255, 255, .22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb, .sb *, .sb::after, .sb-empty { animation: none !important; transition-duration: .001ms !important; }
+}

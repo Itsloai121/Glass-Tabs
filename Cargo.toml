@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/web", "crates/ui", "crates/page", "crates/app", "xtask"]
+default-members = ["crates/core", "xtask"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+
+[workspace.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "AddEventListenerOptions", "AnimationEvent", "CssStyleDeclaration", "Document", "DocumentFragment", "DomRect",
+  "DomTokenList", "Element", "Event", "EventTarget", "FocusOptions", "HtmlCollection", "HtmlElement", "HtmlImageElement",
+  "HtmlInputElement", "Location", "MessageEvent", "MouseEvent", "Node", "NodeList", "PointerEvent",
+  "ScrollIntoViewOptions", "ScrollLogicalPosition", "ShadowRoot", "ShadowRootInit", "ShadowRootMode", "Storage",
+  "Url", "UrlSearchParams", "Window",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

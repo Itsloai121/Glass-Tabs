@@ -1,0 +1,4 @@
+[package]
+name = "glass-tabs-core"
+version.workspace = true
+edition.workspace = true

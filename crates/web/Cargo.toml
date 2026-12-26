@@ -1,0 +1,11 @@
+[package]
+name = "glass-tabs-web"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+glass-tabs-core = { path = "../core" }
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+web-sys.workspace = true

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Glass Tabs">
+  <style>
+    svg { --card: #150E26; --dots: #33264F; --accent: #A855F7; --second: #E879F9; --soft: #BDB3D3; }
+    .card { fill: var(--card); } .accent { fill: var(--accent); } .second { fill: var(--second); }
+    .accent-line { stroke: var(--accent); } .second-line { stroke: var(--second); } .card-line { stroke: var(--card); }
+    .name { font: 700 76px "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: #F4F7F6; letter-spacing: -2px; }
+    .tag { font: 400 27px "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--soft); }
+    .flow { stroke-dasharray: 10 12; animation: flow 1.6s linear infinite; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-in-out infinite; }
+    .float { animation: float 6s ease-in-out infinite; }
+    .glow { animation: glow 9s ease-in-out infinite; }
+    .draw { stroke-dasharray: 100; animation: draw 6.4s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -44; } }
+    @keyframes pulse { 50% { transform: scale(1.05); } }
+    @keyframes float { 50% { transform: translateY(-7px); } }
+    @keyframes glow { 50% { transform: translate(-60px, 24px); } }
+    @keyframes draw { 0%, 70% { stroke-dashoffset: 0; } 76% { stroke-dashoffset: 100; } 92%, 100% { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .draw { stroke-dasharray: none; } }
+  </style>
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="var(--dots)"/></pattern>
+    <radialGradient id="light"><stop offset="0" stop-color="var(--second)" stop-opacity=".3"/><stop offset="1" stop-color="var(--second)" stop-opacity="0"/></radialGradient>
+    <clipPath id="edge"><rect width="1200" height="320" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect class="card" width="1200" height="320"/>
+    <circle class="glow" cx="1000" cy="150" r="300" fill="url(#light)"/>
+    <rect x="800" width="400" height="320" fill="url(#dots)"/>
+  </g>
+  <text class="name" x="70" y="164">Glass Tabs</text>
+  <text class="tag" x="74" y="216">Your tabs, as glass bubbles one click away</text>
+  <g id="motif" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g class="float" style="animation-delay:-1s"><rect fill="#2F2350" x="846" y="52" width="132" height="40" rx="20"/><rect x="846" y="52" width="132" height="40" rx="20" stroke="#fff" stroke-opacity="0.18" stroke-width="2"/><circle cx="868" cy="72" r="8" fill="#38BDF8"/><rect x="884" y="68" width="60" height="8" rx="4" fill="#8D7BB8"/><path d="M954 67 l10 10 m0 -10 l-10 10" stroke="#8D7BB8" stroke-width="2.6"/></g><g class="float" style="animation-delay:-3.5s"><rect fill="#2F2350" x="992" y="60" width="140" height="40" rx="20"/><rect x="992" y="60" width="140" height="40" rx="20" stroke="#fff" stroke-opacity="0.18" stroke-width="2"/><circle cx="1014" cy="80" r="8" fill="#E879F9"/><rect x="1030" y="76" width="68" height="8" rx="4" fill="#8D7BB8"/><path d="M1108 75 l10 10 m0 -10 l-10 10" stroke="#8D7BB8" stroke-width="2.6"/></g><g class="float" style="animation-delay:-2.2s"><rect fill="#2F2350" x="822" y="112" width="116" height="40" rx="20"/><rect x="822" y="112" width="116" height="40" rx="20" stroke="#fff" stroke-opacity="0.18" stroke-width="2"/><circle cx="844" cy="132" r="8" fill="#F59E0B"/><rect x="860" y="128" width="44" height="8" rx="4" fill="#8D7BB8"/><path d="M914 127 l10 10 m0 -10 l-10 10" stroke="#8D7BB8" stroke-width="2.6"/></g><g class="float" style="animation-delay:-0.4s"><rect class="accent" x="952" y="116" width="136" height="40" rx="20"/><rect x="952" y="116" width="136" height="40" rx="20" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/><circle cx="974" cy="136" r="8" fill="#fff"/><rect x="990" y="132" width="64" height="8" rx="4" fill="#fff"/><path d="M1064 131 l10 10 m0 -10 l-10 10" stroke="#fff" stroke-width="2.6"/></g><g class="float" style="animation-delay:-4.6s"><rect fill="#2F2350" x="1100" y="120" width="84" height="40" rx="20"/><rect x="1100" y="120" width="84" height="40" rx="20" stroke="#fff" stroke-opacity="0.18" stroke-width="2"/><circle cx="1122" cy="140" r="8" fill="#22C55E"/><rect x="1138" y="136" width="12" height="8" rx="4" fill="#8D7BB8"/><path d="M1160 135 l10 10 m0 -10 l-10 10" stroke="#8D7BB8" stroke-width="2.6"/></g><g class="second-line"><path class="flow" d="M994 228 Q960 200 900 170"/><path class="flow" d="M1010 224 V174"/><path class="flow" d="M1026 228 Q1064 200 1122 176"/></g>
+<circle cx="1010" cy="256" r="84" fill="url(#light)"/><g class="pulse"><rect class="accent" x="964" y="231" width="92" height="50" rx="25"/><rect x="964" y="231" width="92" height="50" rx="25" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/>
+<g fill="#fff"><circle cx="988" cy="256" r="6"/><circle cx="1010" cy="256" r="6"/><circle cx="1032" cy="256" r="6"/></g></g>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+/* Glass Tabs dropdown: glassy bubbles for pages where the ••• button can't appear
+   (brave://settings, the new tab page, the web store). Kept light so it opens smoothly:
+   a still background, and bubbles that only move up and down (no tilting, which made
+   edges and text look jagged). */
+:root { color-scheme: dark; --spring: cubic-bezier(.34, 1.56, .64, 1); }
+* { box-sizing: border-box; margin: 0; }
+html {
+  background:
+    radial-gradient(120% 85% at 15% 0%, rgba(124, 58, 237, .32), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(168, 85, 247, .16), transparent 65%),
+    #110b1f;
+}
+body {
+  width: 420px; max-height: 580px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  padding: 14px 14px 18px; color: #fff;
+  font: 600 12.5px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::-webkit-scrollbar { display: none; }
+body.window { width: auto; max-height: none; min-height: 100vh; }
+
+header { position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 2px 4px 12px; }
+/* the search bar sits on the right and stretches over the title when it opens */
+header .sb { position: absolute; right: 4px; top: 2px; }
+.head { transition: opacity .3s, translate .45s cubic-bezier(.22, 1, .36, 1); }
+.searching .head { opacity: 0; translate: -12px 0; pointer-events: none; }
+.searching .logo i { animation-duration: 1.3s; }
+.logo { width: 32px; height: 32px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: linear-gradient(140deg, #a855f7, #6d28d9); box-shadow: 0 6px 16px -6px rgba(139, 92, 246, .8), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.logo i { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: wave 2.6s ease-in-out infinite; }
+.logo i:nth-child(2) { animation-delay: .14s; } .logo i:nth-child(3) { animation-delay: .28s; }
+@keyframes wave { 0%, 45%, 100% { translate: 0 0; } 15% { translate: 0 -3px; } 30% { translate: 0 1px; } }
+h1 { font-size: 15px; font-weight: 800; }
+#count { font-size: 11.5px; color: rgba(255, 255, 255, .5); margin-top: 2px; }
+
+#list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* clean glass bubbles */
+.bubble {
+  --d: 4s; --delay: 0s; --i: 0;
+  position: relative; display: flex; align-items: center; gap: 8px; flex: 0 1 auto;
+  height: 38px; min-width: 0; max-width: 186px; padding: 0 11px 0 10px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .13); cursor: pointer;
+  color: rgba(255, 255, 255, .88); font: inherit; text-align: left; outline: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .02)),
+    rgba(34, 22, 60, .78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 6px 16px -8px rgba(0, 0, 0, .75);
+  opacity: 0; /* shown by the pop-in once the list is ready */
+  transition: scale .3s var(--spring), box-shadow .25s, border-color .25s, color .25s;
+}
+.ready .bubble {
+  opacity: 1;
+  animation: float var(--d) ease-in-out var(--delay) infinite alternate,
+             pop .38s var(--spring) calc(var(--i) * 24ms) backwards;
+}
+@keyframes pop { from { opacity: 0; scale: .6; translate: 0 6px; } }
+@keyframes float { from { translate: 0 1.5px; } to { translate: 0 -1.5px; } }
+.bubble:hover, .bubble:focus-visible {
+  scale: 1.05; color: #fff; border-color: rgba(216, 180, 254, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 8px 22px -8px rgba(168, 85, 247, .6);
+}
+.bubble:active { scale: .96; }
+.bubble.active {
+  color: #fff; border-color: rgba(233, 213, 255, .4);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(140deg, #9d4cf2, #6d28d9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 8px 24px -8px rgba(168, 85, 247, .8);
+}
+.bubble.pinned { width: 38px; padding: 0; justify-content: center; }
+.bubble.pinned .title, .bubble.pinned .x { display: none; }
+.fav { width: 18px; height: 18px; flex: none; border-radius: 5px; }
+.fav.none { display: none; }
+.title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq { display: none; align-items: flex-end; gap: 2px; height: 12px; flex: none; }
+.eq i { width: 2.5px; height: 12px; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: eq .8s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.55s; }
+@keyframes eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+.audible .eq { display: flex; }
+.muted .eq i { animation: none; transform: scaleY(.3); opacity: .5; }
+/* close button: bigger, always faintly visible; the whole right end of a bubble closes it */
+.bubble:not(.pinned):not(.add) { padding-right: 5px; }
+.x { width: 26px; height: 26px; flex: none; margin-left: -1px; border-radius: 50%; display: grid; place-items: center;
+  opacity: .45; transition: opacity .2s, background .2s, scale .25s var(--spring); }
+.x svg { width: 12px; height: 12px; }
+.bubble:hover .x, .bubble.active .x { opacity: .9; }
+.bubble.close-hover .x { opacity: 1; background: rgba(255, 255, 255, .2); scale: 1.12; }
+/* a closed tab's bubble shrinks away */
+.ready .bubble.closing { opacity: 0; scale: .5; pointer-events: none; transition: opacity .2s ease, scale .22s ease; }
+.add { width: 38px; padding: 0; justify-content: center; }
+.add svg { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ready .bubble, .eq i, .logo i { animation: none !important; }
+}
